@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>India Fixtures</title>
+<meta name="description" content="India men's international cricket schedule and results, times in Pacific Time">
+<meta name="theme-color" content="#efede7">
+<meta name="color-scheme" content="light only">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23c8102e'/%3E%3Cpath d='M9 10q7 6 0 12M23 10q-7 6 0 12' stroke='%23fff' stroke-width='1.6' fill='none' stroke-dasharray='2 2'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light;
+  --bg:#efede7;--card:#f9f8f4;--ink:#33363b;--mute:#80838a;--line:#e0dcd2;
+  --accent:#b8683a;--win:#4f8a6e;--live:#c0566a;--chip:#e6e2d9;
+  --hero:linear-gradient(140deg,#3f5f6b 0%,#4d7479 60%,#5f8a82 100%);--hero-ink:#f3f1ea;
+  --t20:#9a6b2c;--odi:#4b6a8f;--test:#8c4f5b;
+  --shadow:0 1px 2px rgba(60,55,45,.05),0 3px 12px rgba(60,55,45,.05);
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,system-ui,sans-serif;
+  padding:0 16px calc(32px + env(safe-area-inset-bottom));-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:640px;margin:0 auto}
+header{padding:calc(20px + env(safe-area-inset-top)) 0 12px}
+.brand{display:flex;align-items:center;gap:10px}
+.flag{width:28px;height:20px;border-radius:4px;overflow:hidden;display:grid;grid-template-rows:1fr 1fr 1fr;box-shadow:0 0 0 1px var(--line)}
+.flag i:nth-child(1){background:#ff9933}.flag i:nth-child(2){background:#fff;position:relative}.flag i:nth-child(3){background:#138808}
+.flag i:nth-child(2):after{content:"";position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;border:1px solid #000080}
+h1{font-size:22px;letter-spacing:-.02em;font-weight:700}
+.sub{color:var(--mute);font-size:13px;margin-top:4px}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;display:flex;gap:8px;align-items:center}
+.seg{display:flex;background:var(--chip);border-radius:999px;padding:3px;flex:1}
+.seg button{flex:1;border:0;background:none;color:var(--mute);font:inherit;font-weight:600;padding:8px 0;border-radius:999px;cursor:pointer}
+.seg button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+.filt{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+.filt::-webkit-scrollbar{display:none}
+.filt button{border:1px solid var(--line);background:none;color:var(--mute);font:inherit;font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.filt button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.hero{display:block;margin:6px 0 18px;padding:18px;border-radius:18px;color:var(--hero-ink);
+  background:var(--hero);box-shadow:var(--shadow);border-top:3px solid rgba(232,176,120,.55)}
+.hero .k{font-size:12px;text-transform:uppercase;letter-spacing:.08em;opacity:.85;font-weight:700}
+.hero .vs{font-size:24px;font-weight:800;letter-spacing:-.02em;margin:6px 0 2px}
+.hero .meta{opacity:.9;font-size:14px}
+.cd{display:flex;gap:8px;margin-top:14px}
+.cd div{background:rgba(255,255,255,.12);border-radius:10px;padding:6px 0;min-width:56px;text-align:center}
+.cd b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.cd span{font-size:10px;text-transform:uppercase;letter-spacing:.08em;opacity:.85}
+.series{margin:22px 0 8px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.series h2{font-size:13px;text-transform:uppercase;letter-spacing:.07em;color:var(--mute);font-weight:700}
+.series small{color:var(--mute);font-size:12px;white-space:nowrap}
+.card{display:block;background:var(--card);border-radius:14px;padding:14px 14px 12px;margin-bottom:10px;box-shadow:var(--shadow);border:1px solid transparent;transition:transform .12s,border-color .12s}
+.card:active{transform:scale(.985)}
+@media (hover:hover){.card:hover{border-color:var(--line)}}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;color:var(--mute)}
+.tag{font-weight:700;font-size:11px;letter-spacing:.04em;padding:2px 7px;border-radius:6px;background:var(--chip);color:var(--ink)}
+.tag.T20{color:var(--t20)}.tag.ODI{color:var(--odi)}.tag.TEST{color:var(--test)}
+.wx{white-space:nowrap;color:var(--ink);opacity:.8}
+.wx .rain{color:var(--odi);font-size:11.5px}
+.top .venue{text-align:right}
+.hero .fc{margin-top:6px;font-size:13.5px;opacity:.95}
+.hero .fc .wx{color:inherit;opacity:1}.hero .fc .rain{color:inherit;font-size:inherit}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:8px}
+.team{font-weight:650;font-size:16px;display:flex;align-items:center;gap:8px;min-width:0}
+.team .ab{font-size:11px;color:var(--mute);font-weight:700;width:34px;flex:none}
+.team.ind .nm{color:var(--accent)}
+.sc{font-weight:700;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.sc small{display:block;font-weight:500;color:var(--mute);font-size:11.5px}
+.lose{opacity:.55}
+.when{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13.5px}
+.when b{font-variant-numeric:tabular-nums}
+.when .rel{color:var(--mute);font-size:12.5px;white-space:nowrap}
+.res{margin-top:10px;font-size:13.5px;font-weight:600}
+.res.w{color:var(--win)}.res.l{color:var(--mute)}
+.go{color:var(--accent);font-weight:700;font-size:12.5px;white-space:nowrap}
+.live{color:var(--live);font-weight:800;font-size:12px;letter-spacing:.06em;display:inline-flex;align-items:center;gap:6px}
+.live:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--live);animation:p 1.4s infinite}
+@keyframes p{50%{opacity:.25}}
+footer{color:var(--mute);font-size:12px;text-align:center;margin-top:28px;line-height:1.6}
+footer a{text-decoration:underline}
+.empty{color:var(--mute);text-align:center;padding:40px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand"><div class="flag"><i></i><i></i><i></i></div><h1>Team India · Men</h1></div>
+  <div class="sub" id="sub">International fixtures · all times Pacific</div>
+</header>
+<div class="tabs"><div class="seg" role="tablist">
+  <button role="tab" aria-selected="true" data-v="up">Upcoming</button>
+  <button role="tab" aria-selected="false" data-v="res">Results</button>
+</div></div>
+<div class="filt" id="filt"></div>
+<main id="app"></main>
+<footer id="foot"></footer>
+</div>
+<script id="data" type="application/json">/*DATA*/</script>
+<script>
+(()=>{
+const D=JSON.parse(document.getElementById('data').textContent);
+const TZ='America/Los_Angeles';
+const fDay=new Intl.DateTimeFormat('en-US',{timeZone:TZ,weekday:'short',month:'short',day:'numeric'});
+const fTime=new Intl.DateTimeFormat('en-US',{timeZone:TZ,hour:'numeric',minute:'2-digit',timeZoneName:'short'});
+const fKey=new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'});
+const DUR={T20:4.5,ODI:9,TEST:8*24};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const url=(m,post)=>`https://www.espncricinfo.com/series/${m.ss}-${m.sid}/${m.s}-${m.id}/${post?'full-scorecard':'live-cricket-score'}`;
+let view='up',fmt='ALL';
+
+const now=()=>Date.now();
+const startMs=m=>Date.parse(m.start);
+const endMs=m=>{const e=Date.parse(m.end)+864e5;return m.fmt==='TEST'&&e>startMs(m)?e:startMs(m)+DUR[m.fmt]*36e5};
+const isLive=m=>m.st==='LIVE'||(m.st==='PRE'&&now()>=startMs(m)&&now()<endMs(m));
+const isDone=m=>m.st==='POST'||(m.st==='PRE'&&now()>=endMs(m));
+
+function rel(ms){
+  const d=ms-now(); if(d<=0)return'';
+  const dayDiff=(Date.parse(fKey.format(ms))-Date.parse(fKey.format(now())))/864e5;
+  if(dayDiff===0)return'Today';if(dayDiff===1)return'Tomorrow';
+  if(dayDiff<7)return'in '+dayDiff+' days';
+  const w=Math.round(dayDiff/7);return'in '+w+' week'+(w>1?'s':'');
+}
+// Ground coordinates for the weather lookup, keyed by the venue name shown on the card.
+const GEO={'Thiruvananthapuram':[8.57,76.88],'Nisshin':[35.13,137.04],'Guwahati':[26.14,91.73],'New Chandigarh':[30.80,76.74],
+  'Lucknow':[26.81,80.99],'Ranchi':[23.31,85.28],'Indore':[22.72,75.87],'Hyderabad':[17.41,78.55],'Bengaluru':[12.98,77.60],
+  'Christchurch':[-43.54,172.63],'Wellington':[-41.27,174.79],'Auckland':[-36.87,174.74],'Hamilton':[-37.78,175.27],
+  'Mount Maunganui':[-37.66,176.21],'Delhi':[28.64,77.24],'Ahmedabad':[23.09,72.60],'Rajkot':[22.36,70.71],'Cuttack':[20.48,85.87],
+  'Pune':[18.67,73.71],'Eden Gardens':[22.56,88.34],'Wankhede':[18.94,72.83],'Nagpur':[21.08,79.03],'Chennai':[13.06,80.28]};
+const WX={};
+const WDESC=c=>c===0?['☀️','Clear']:c<=2?['🌤️','Partly cloudy']:c===3?['☁️','Overcast']:c<=48?['🌫️','Fog']:c<=57?['🌦️','Drizzle']:
+  c<=67?['🌧️','Rain']:c<=77?['🌨️','Snow']:c<=82?['🌦️','Showers']:c<=86?['🌨️','Snow showers']:['⛈️','Thunderstorms'];
+function wx(m,long){
+  const w=WX[m.g]; if(!w)return'';
+  const i=Math.floor((startMs(m)-w.t0)/36e5); if(i<0||i>=w.temp.length||w.temp[i]==null)return'';
+  let [ic,desc]=WDESC(w.wc[i]); if(!w.day[i]&&w.wc[i]<=1)ic='🌙';
+  const pp=w.pp[i]??0,t=Math.round(w.temp[i]);
+  if(long)return `<span class="wx">${ic} ${desc} · ${t}°F${pp>=20?` · 💧 ${pp}% chance of rain`:''}</span>`;
+  return `<span class="wx" title="Forecast at start: ${desc}, ${t}°F, ${pp}% chance of rain">${ic} ${t}°${pp>=20?` <span class="rain">💧${pp}%</span>`:''}</span>`;
+}
+async function loadWx(){
+  const horizon=now()+15.5*864e5;
+  const venues=[...new Set(D.matches.filter(m=>!isDone(m)&&startMs(m)<horizon&&GEO[m.g]).map(m=>m.g))];
+  if(!venues.length)return;
+  const key='wx:'+venues.join('|');
+  let cached=null;
+  try{cached=JSON.parse(localStorage.getItem(key));}catch{}
+  if(cached&&now()-cached.at<36e5){Object.assign(WX,cached.wx);render();return;}
+  const q=venues.map(v=>GEO[v]);
+  const u='https://api.open-meteo.com/v1/forecast?latitude='+q.map(p=>p[0])+'&longitude='+q.map(p=>p[1])+
+    '&hourly=temperature_2m,precipitation_probability,weather_code,is_day&temperature_unit=fahrenheit&timezone=GMT&forecast_days=16';
+  try{
+    let r=await(await fetch(u)).json(); if(!Array.isArray(r))r=[r];
+    const out={};
+    r.forEach((d,i)=>{const h=d.hourly;if(!h)return;
+      out[venues[i]]={t0:Date.parse(h.time[0]+'Z'),temp:h.temperature_2m,pp:h.precipitation_probability,wc:h.weather_code,day:h.is_day};});
+    Object.assign(WX,out);render();
+    try{localStorage.setItem(key,JSON.stringify({at:now(),wx:out}));}catch{}
+  }catch{}
+}
+function teamRow(m,t,post){
+  const ind=t.a==='IND', lose=post&&m.tm.some(x=>x.w)&&!t.w;
+  const sc=t.sc?`<div class="sc">${esc(t.sc)}${t.si?`<small>${esc(t.si)}</small>`:''}</div>`:'';
+  return `<div class="row${lose?' lose':''}"><div class="team${ind?' ind':''}"><span class="ab">${esc(t.a)}</span><span class="nm">${esc(t.n)}</span></div>${sc}</div>`;
+}
+function card(m){
+  const s=startMs(m),live=isLive(m),post=m.st==='POST';
+  const days=m.fmt==='TEST'?Math.max(1,Math.round((Date.parse(m.end)-Date.parse(m.start.slice(0,10)))/864e5)+1):0;
+  let foot;
+  if(post){
+    const ind=m.tm.find(t=>t.a==='IND'),cls=ind&&ind.w?'w':(m.tm.some(t=>t.w)?'l':'');
+    foot=`<div class="res ${cls}">${esc(m.stat)}</div>`;
+  }else{
+    foot=`<div class="when"><div><b>${fDay.format(s)}</b> · ${fTime.format(s)}${days>1?` <span class="rel">· ${days} days</span>`:''}</div>${live?'<span class="live">LIVE</span>':`<span class="rel">${rel(s)}</span>`}</div>`;
+  }
+  return `<a class="card" href="${url(m,post)}" target="_blank" rel="noopener">
+<div class="top"><span><span class="tag ${m.fmt}">${m.fmt==='TEST'?'Test':m.fmt}</span>&nbsp; ${esc(m.t)}</span><span class="venue">${esc(m.g)}${post?' · '+fDay.format(s):''}${post?'':(w=>w?' · '+w:'')(wx(m))}</span></div>
+${m.tm.map(t=>teamRow(m,t,post)).join('')}${foot}</a>`;
+}
+function hero(m){
+  const s=startMs(m),opp=m.tm.find(t=>t.a!=='IND')||m.tm[1],live=isLive(m);
+  return `<a class="hero" href="${url(m,false)}" target="_blank" rel="noopener">
+<div class="k">${live?'● Live now':'Next match'} · ${esc(m.t)}</div>
+<div class="vs">India vs ${esc(opp.n)}</div>
+<div class="meta">${fDay.format(s)} · ${fTime.format(s)} · ${esc(m.g)}</div>${(w=>w?`<div class="fc">${w}</div>`:'')(wx(m,true))}
+${live?'<div class="meta" style="margin-top:10px;font-weight:700">Tap for live score →</div>':'<div class="cd" id="cd"></div>'}</a>`;
+}
+function tick(){
+  const el=document.getElementById('cd'); if(!el)return;
+  let d=Math.max(0,startMs(nextM)-now())/1e3;
+  const p=[['days',86400],['hrs',3600],['min',60],['sec',1]].map(([l,n])=>{const v=Math.floor(d/n);d-=v*n;return`<div><b>${v}</b><span>${l}</span></div>`});
+  el.innerHTML=p.join('');
+}
+let nextM=null;
+function render(){
+  const ms=D.matches.filter(m=>fmt==='ALL'||m.fmt===fmt);
+  let list=view==='up'?ms.filter(m=>!isDone(m)).sort((a,b)=>startMs(a)-startMs(b)):ms.filter(isDone).sort((a,b)=>startMs(b)-startMs(a));
+  let html='';
+  nextM=null;
+  if(view==='up'&&list.length){nextM=list[0];html+=hero(nextM);}
+  if(!list.length)html='<div class="empty">No matches here.</div>';
+  const groups=new Map();
+  for(const m of list){if(!groups.has(m.sn))groups.set(m.sn,[]);groups.get(m.sn).push(m);}
+  for(const [sn,g] of groups){
+    const t=g.map(startMs),a=fDay.format(Math.min(...t)).split(', ')[1],b=fDay.format(Math.max(...t)).split(', ')[1];
+    html+=`<div class="series"><h2>${esc(sn)}</h2><small>${a}${a!==b?' – '+b:''}</small></div>`+g.map(card).join('');
+  }
+  document.getElementById('app').innerHTML=html;
+  tick();
+}
+const fmts=['ALL','T20','ODI','TEST'];
+document.getElementById('filt').innerHTML=fmts.map(f=>`<button aria-pressed="${f==='ALL'}" data-f="${f}">${f==='ALL'?'All formats':f==='TEST'?'Tests':f==='T20'?'T20Is':'ODIs'}</button>`).join('');
+document.getElementById('filt').onclick=e=>{const b=e.target.closest('button');if(!b)return;fmt=b.dataset.f;
+  for(const x of e.currentTarget.children)x.setAttribute('aria-pressed',x===b);render()};
+document.querySelector('.seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.v;
+  for(const x of e.currentTarget.children)x.setAttribute('aria-selected',x===b);render();scrollTo({top:0})};
+const upd=new Date(D.updated);
+document.getElementById('foot').innerHTML=`Schedule from <a href="https://www.espncricinfo.com/team/india-6/match-schedule-fixtures-and-results" target="_blank" rel="noopener">ESPNcricinfo</a> · updated ${fDay.format(upd)} · Weather by <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a><br>Tap any match for live score or full scorecard`;
+render();setInterval(tick,1000);setInterval(render,60000);
+loadWx();setInterval(loadWx,36e5);
+})();
+</script>
+</body>
+</html>
