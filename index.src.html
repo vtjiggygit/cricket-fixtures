@@ -54,7 +54,7 @@ h1{font-size:22px;letter-spacing:-.02em;font-weight:700}
 @media (hover:hover){.card:hover{border-color:var(--line)}}
 .top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;color:var(--mute)}
 .tag{font-weight:700;font-size:11px;letter-spacing:.04em;padding:2px 7px;border-radius:6px;background:var(--chip);color:var(--ink)}
-.tag.T20{color:var(--t20)}.tag.ODI{color:var(--odi)}.tag.TEST{color:var(--test)}
+.tag.T20{color:var(--t20)}.tag.SIX{color:var(--mute)}.tag.ODI{color:var(--odi)}.tag.TEST{color:var(--test)}
 .wx{white-space:nowrap;color:var(--ink);opacity:.8}
 .wx .rain{color:var(--odi);font-size:11.5px}
 .top .venue{text-align:right}
@@ -79,6 +79,60 @@ h1{font-size:22px;letter-spacing:-.02em;font-weight:700}
 footer{color:var(--mute);font-size:12px;text-align:center;margin-top:28px;line-height:1.6}
 footer a{text-decoration:underline}
 .empty{color:var(--mute);text-align:center;padding:40px 0}
+/* score panel */
+body.locked{overflow:hidden}
+#sheet{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;
+  transform:translateY(100%);transition:transform .22s ease;visibility:hidden}
+#sheet.open{transform:none;visibility:visible}
+#sheet .in{max-width:640px;margin:0 auto;padding:0 16px calc(32px + env(safe-area-inset-bottom))}
+.sbar{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 0 10px}
+.sbar button{border:0;background:var(--chip);color:var(--ink);font:inherit;font-weight:600;padding:7px 14px;border-radius:999px;cursor:pointer}
+.sbar .upd{margin-left:auto;color:var(--mute);font-size:12px}
+.shead{background:var(--card);border-radius:14px;padding:14px;box-shadow:var(--shadow)}
+.shead .d{color:var(--mute);font-size:12.5px}
+.shead .stt{font-size:12.5px;font-weight:700;margin:4px 0 6px;color:var(--mute)}
+.shead .stt.now{color:var(--live)}
+.shead .t{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:5px 0;font-size:17px}
+.shead .t span{font-weight:650}.shead .t b{font-variant-numeric:tabular-nums;text-align:right}
+.shead .t b small{display:block;font-weight:500;color:var(--mute);font-size:11.5px}
+.shead .t.ind span{color:var(--accent)}.shead .t.lost{opacity:.55}
+.shead .sum{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-weight:600;font-size:14px}
+.blk{background:var(--card);border-radius:14px;margin-top:12px;box-shadow:var(--shadow);overflow:hidden}
+.blk h3{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);padding:12px 14px 4px}
+details.blk>summary{display:flex;gap:8px;align-items:baseline;padding:12px 14px;cursor:pointer;list-style:none;font-weight:650}
+details.blk>summary::-webkit-details-marker{display:none}
+details.blk>summary span{flex:1}
+details.blk>summary small{color:var(--mute);font-weight:500;font-size:12.5px}
+details.blk>summary:after{content:"▾";color:var(--mute);transition:transform .15s}
+details.blk:not([open])>summary:after{transform:rotate(-90deg)}
+.sct{width:100%;border-collapse:collapse;font-size:14px}
+.sct th{padding:7px 5px;color:var(--mute);font-size:11.5px;font-weight:600;text-align:left;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sct td{padding:7px 5px;border-bottom:1px solid var(--line);vertical-align:top}
+.sct tr:last-child td{border-bottom:0}
+.sct th:first-child,.sct td:first-child{padding-left:14px}.sct th:last-child,.sct td:last-child{padding-right:14px}
+.sct .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sct .pn{display:block;font-weight:600}
+.sct small{display:block;color:var(--mute);font-size:12px;line-height:1.35}
+.sct tr.on .pn{color:var(--live)}
+.sct tr.tot td{background:var(--chip)}.sct tr.tot small{display:inline}
+.note{padding:9px 14px;border-top:1px solid var(--line);font-size:13px;line-height:1.45;color:var(--ink)}
+.note b{font-weight:600;color:var(--mute)}
+@media (max-width:400px){.sct .sr{display:none}}
+.balls{display:flex;flex-wrap:wrap;gap:5px;align-items:center;padding:4px 14px 12px}
+.bl{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;padding:0 5px;border-radius:13px;
+  background:var(--bg);border:1px solid var(--line);font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+.bl.dot{color:var(--mute);font-weight:500}.bl.b4{background:var(--odi);border-color:var(--odi);color:#fff}
+.bl.b6{background:#7a5a96;border-color:#7a5a96;color:#fff}.bl.w{background:var(--live);border-color:var(--live);color:#fff}.bl.x{color:var(--t20)}
+.bowler{padding:0 14px 10px;font-size:13.5px}.bowler span{color:var(--mute)}
+.comm{list-style:none;padding:0;margin:0}
+.comm li{display:flex;gap:10px;padding:9px 14px;border-top:1px solid var(--line);font-size:13.5px;line-height:1.45}
+.comm .ov{flex:none;width:34px;color:var(--mute);font-variant-numeric:tabular-nums;padding-top:3px}
+.comm .bl{flex:none}.comm b{display:block;font-weight:600}.comm i{display:block;color:var(--mute);font-size:12.5px}
+.info{width:100%;border-collapse:collapse;font-size:13.5px}
+.info th{width:34%;padding:8px 8px 8px 14px;color:var(--mute);font-weight:600;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
+.info td{padding:8px 14px 8px 0;border-top:1px solid var(--line)}
+.smsg{color:var(--mute);text-align:center;padding:36px 0;font-size:14px}
+.slink{display:block;text-align:center;color:var(--mute);font-size:12.5px;margin-top:18px;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -95,6 +149,7 @@ footer a{text-decoration:underline}
 <main id="app"></main>
 <footer id="foot"></footer>
 </div>
+<div id="sheet" role="dialog" aria-modal="true" aria-label="Scorecard"><div class="in" id="sheetIn"></div></div>
 <script id="data" type="application/json">/*DATA*/</script>
 <script>
 (()=>{
@@ -103,7 +158,7 @@ const TZ='America/Los_Angeles';
 const fDay=new Intl.DateTimeFormat('en-US',{timeZone:TZ,weekday:'short',month:'short',day:'numeric'});
 const fTime=new Intl.DateTimeFormat('en-US',{timeZone:TZ,hour:'numeric',minute:'2-digit',timeZoneName:'short'});
 const fKey=new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'});
-const DUR={T20:4.5,ODI:9,TEST:8*24};
+const DUR={T20:4.5,ODI:9,TEST:8*24,SIX:1.5};
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const url=(m,post)=>`https://www.espncricinfo.com/series/${m.ss}-${m.sid}/${m.s}-${m.id}/${post?'full-scorecard':'live-cricket-score'}`;
 let view='up',fmt='ALL';
@@ -126,7 +181,8 @@ const GEO={'Thiruvananthapuram':[8.57,76.88],'Nisshin':[35.13,137.04],'Guwahati'
   'Lucknow':[26.81,80.99],'Ranchi':[23.31,85.28],'Indore':[22.72,75.87],'Hyderabad':[17.41,78.55],'Bengaluru':[12.98,77.60],
   'Christchurch':[-43.54,172.63],'Wellington':[-41.27,174.79],'Auckland':[-36.87,174.74],'Hamilton':[-37.78,175.27],
   'Mount Maunganui':[-37.66,176.21],'Delhi':[28.64,77.24],'Ahmedabad':[23.09,72.60],'Rajkot':[22.36,70.71],'Cuttack':[20.48,85.87],
-  'Pune':[18.67,73.71],'Eden Gardens':[22.56,88.34],'Wankhede':[18.94,72.83],'Nagpur':[21.08,79.03],'Chennai':[13.06,80.28]};
+  'Pune':[18.67,73.71],'Visakhapatnam':[17.80,83.35],'Cape Town':[-33.93,18.42],'Johannesburg':[-26.18,28.06],
+  'Centurion':[-25.86,28.18],'Bloemfontein':[-29.12,26.21],'Victoria Falls':[-17.93,25.84],'Eden Gardens':[22.56,88.34],'Wankhede':[18.94,72.83],'Nagpur':[21.08,79.03],'Chennai':[13.06,80.28]};
 const WX={};
 const WDESC=c=>c===0?['☀️','Clear']:c<=2?['🌤️','Partly cloudy']:c===3?['☁️','Overcast']:c<=48?['🌫️','Fog']:c<=57?['🌦️','Drizzle']:
   c<=67?['🌧️','Rain']:c<=77?['🌨️','Snow']:c<=82?['🌦️','Showers']:c<=86?['🌨️','Snow showers']:['⛈️','Thunderstorms'];
@@ -173,13 +229,13 @@ function card(m){
   }else{
     foot=`<div class="when"><div><b>${fDay.format(s)}</b> · ${fTime.format(s)}${days>1?` <span class="rel">· ${days} days</span>`:''}</div>${live?'<span class="live">LIVE</span>':`<span class="rel">${rel(s)}</span>`}</div>`;
   }
-  return `<a class="card" href="${url(m,post)}" target="_blank" rel="noopener">
-<div class="top"><span><span class="tag ${m.fmt}">${m.fmt==='TEST'?'Test':m.fmt}</span>&nbsp; ${esc(m.t)}</span><span class="venue">${esc(m.g)}${post?' · '+fDay.format(s):''}${post?'':(w=>w?' · '+w:'')(wx(m))}</span></div>
+  return `<a class="card" href="#m/${m.sid}/${m.id}">
+<div class="top"><span><span class="tag ${m.fmt}">${{TEST:'Test',SIX:'Sixes'}[m.fmt]||m.fmt}</span>&nbsp; ${esc(m.t)}</span><span class="venue">${esc(m.g)}${post?' · '+fDay.format(s):''}${post?'':(w=>w?' · '+w:'')(wx(m))}</span></div>
 ${m.tm.map(t=>teamRow(m,t,post)).join('')}${foot}</a>`;
 }
 function hero(m){
   const s=startMs(m),opp=m.tm.find(t=>t.a!=='IND')||m.tm[1],live=isLive(m);
-  return `<a class="hero" href="${url(m,false)}" target="_blank" rel="noopener">
+  return `<a class="hero" href="#m/${nextM.sid}/${nextM.id}">
 <div class="k">${live?'● Live now':'Next match'} · ${esc(m.t)}</div>
 <div class="vs">India vs ${esc(opp.n)}</div>
 <div class="meta">${fDay.format(s)} · ${fTime.format(s)} · ${esc(m.g)}</div>${(w=>w?`<div class="fc">${w}</div>`:'')(wx(m,true))}
@@ -215,8 +271,97 @@ document.getElementById('filt').onclick=e=>{const b=e.target.closest('button');i
 document.querySelector('.seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.v;
   for(const x of e.currentTarget.children)x.setAttribute('aria-selected',x===b);render();scrollTo({top:0})};
 const upd=new Date(D.updated);
-document.getElementById('foot').innerHTML=`Schedule from <a href="https://www.espncricinfo.com/team/india-6/match-schedule-fixtures-and-results" target="_blank" rel="noopener">ESPNcricinfo</a> · updated ${fDay.format(upd)} · Weather by <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a><br>Tap any match for live score or full scorecard`;
+document.getElementById('foot').innerHTML=`Schedule from <a href="https://www.espncricinfo.com/team/india-6/match-schedule-fixtures-and-results" target="_blank" rel="noopener">ESPNcricinfo</a> · updated ${fDay.format(upd)} · Weather by <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a><br>Scores from ESPN · tap any match for its scorecard`;
 render();setInterval(tick,1000);setInterval(render,60000);
+
+// ---- score panel: #m/<series>/<match> opens it, so Back closes it and the link can be shared
+const sheet=document.getElementById('sheet'),sin=document.getElementById('sheetIn');
+let cur=null,timer=null,busy=false,openState={};
+const fUpd=new Intl.DateTimeFormat('en-US',{timeZone:TZ,hour:'numeric',minute:'2-digit',second:'2-digit'});
+function bar(extra){return `<div class="sbar"><button type="button" id="sback">← Fixtures</button><span class="upd">${extra||''}</span></div>`}
+function batTable(inn,on){
+  const rows=inn.batting.map(b=>`<tr${b.in&&on?' class="on"':''}><td><span class="pn">${esc(b.name)}${b.in?' *':''}</span><small>${esc(b.how)}</small></td><td class="n"><b>${esc(b.r)}</b></td><td class="n">${esc(b.b)}</td><td class="n">${esc(b['4s'])}</td><td class="n">${esc(b['6s'])}</td><td class="n sr">${esc(b.sr)}</td></tr>`).join('');
+  const tot=[inn.description,inn.overs&&inn.overs+' ov',inn.rate&&inn.rate!=='-'&&'RR '+inn.rate].filter(Boolean).join(', ');
+  return `<table class="sct"><thead><tr><th>Batter</th><th class="n">R</th><th class="n">B</th><th class="n">4s</th><th class="n">6s</th><th class="n sr">SR</th></tr></thead><tbody>${rows}
+<tr class="tot"><td>Extras <small>${esc(inn.extras_detail)}</small></td><td class="n"><b>${esc(inn.extras||'0')}</b></td><td colspan="4"></td></tr>
+<tr class="tot"><td><b>Total</b> <small>${esc(tot)}</small></td><td class="n" colspan="5"><b>${esc(inn.score)}</b></td></tr></tbody></table>`;
+}
+function bowlTable(inn){
+  if(!inn.bowling.length)return'';
+  const x=b=>[+b.wd?b.wd+' wd':'',+b.nb?b.nb+' nb':''].filter(Boolean).join(', ');
+  return `<table class="sct"><thead><tr><th>Bowler</th><th class="n">O</th><th class="n">M</th><th class="n">R</th><th class="n">W</th><th class="n sr">Econ</th></tr></thead><tbody>${inn.bowling.map(b=>`<tr><td><span class="pn">${esc(b.name)}</span>${x(b)?`<small>${esc(x(b))}</small>`:''}</td><td class="n">${esc(b.ov)}</td><td class="n">${esc(b.m)}</td><td class="n">${esc(b.r)}</td><td class="n"><b>${esc(b.w)}</b></td><td class="n sr">${esc(b.econ)}</td></tr>`).join('')}</tbody></table>`;
+}
+// "246 & 150/1 (65.4 ov, target 418)" -> score in bold, the overs/target on a small line under it
+function teamScore(s){const x=(s||'').match(/^(.*?)\s*\((.+)\)$/);
+  return x?`<b>${esc(x[1])}<small>${esc(x[2].replace(/target /,'T:'))}</small></b>`:`<b>${esc(s)||'–'}</b>`}
+function drawScore(d,m){
+  const decided=d.state==='post'&&d.teams.some(t=>t.winner);
+  let stt,now=false;
+  if(d.state==='in'){now=d.playing;stt=[d.session,d.phase&&!/^(live|in progress)$/i.test(d.phase)?d.phase:'Live'].filter(Boolean).join(' · ');}
+  else if(d.state==='post')stt='Result';
+  else{const s=Date.parse(d.start)||startMs(m);stt=fDay.format(s)+' · '+fTime.format(s);}
+  let h=bar(d.state==='in'?'Updated '+fUpd.format(d.fetched*1000):'')+`<div class="shead"><div class="d">${esc(m?m.sn+' · '+m.t:d.description)}</div>
+<div class="stt${now?' now':''}">${now?'● ':''}${esc(stt)}</div>
+${d.teams.map(t=>`<div class="t${t.abbr==='IND'?' ind':''}${decided&&!t.winner?' lost':''}"><span>${esc(t.name)}</span>${teamScore(t.score)}</div>`).join('')}
+${d.summary?`<div class="sum">${esc(d.summary)}</div>`:''}</div>`;
+  const L=d.live;
+  if(L){
+    h+=`<div class="blk"><h3>At the crease</h3>${L.batters.length?`<table class="sct"><thead><tr><th>Batter</th><th class="n">R</th><th class="n">B</th><th class="n">4s</th><th class="n">6s</th></tr></thead><tbody>${L.batters.map(b=>`<tr><td><span class="pn">${esc(b.name)}${b.strike?' *':''}</span></td><td class="n"><b>${esc(b.r)}</b></td><td class="n">${esc(b.b)}</td><td class="n">${esc(b['4s'])}</td><td class="n">${esc(b['6s'])}</td></tr>`).join('')}</tbody></table>`:''}
+${L.bowler?`<div class="bowler" style="margin-top:8px"><span>Bowling</span> <b>${esc(L.bowler.name)}</b> ${esc(L.bowler.fig)}</div>`:''}
+<div class="balls">${L.balls.map(b=>`<span class="bl ${b.cls}">${esc(b.label)}</span>`).join('')}</div></div>`;
+  }
+  const inns=d.innings.slice().sort((a,b)=>b.period-a.period);
+  inns.forEach((inn,i)=>{
+    const k='i'+inn.period,open=k in openState?openState[k]:i===0;
+    const dnb=inn.did_not.length?`<div class="note"><b>${inn.current&&d.state==='in'?'Yet to bat':'Did not bat'}:</b> ${esc(inn.did_not.join(', '))}</div>`:'';
+    const fow=inn.fow.length?`<div class="note"><b>Fall of wickets:</b> ${esc(inn.fow.join(', '))}</div>`:'';
+    h+=`<details class="blk" data-k="${k}"${open?' open':''}><summary><span>${esc(inn.label)}</span><b>${esc(inn.score)}</b><small>${inn.overs?esc(inn.overs)+' ov':''}</small></summary>${batTable(inn,inn.current&&d.state==='in')}${dnb}${fow}${bowlTable(inn)}</details>`;
+  });
+  if(d.commentary.length){
+    const open='c' in openState?openState.c:d.state==='in';
+    h+=`<details class="blk" data-k="c"${open?' open':''}><summary><span>Commentary</span></summary><ol class="comm">${d.commentary.map(c=>`<li><span class="ov">${esc(c.over)}</span><span class="bl ${c.cls}">${esc(c.label)}</span><span>${c.pre?`<i>${esc(c.pre)}</i>`:''}<b>${esc(c.short)}</b>${esc(c.text)}</span></li>`).join('')}</ol></details>`;
+  }
+  if(!d.innings.length&&d.state==='pre')h+=`<div class="smsg">Scorecard appears here once play starts.</div>`;
+  if(d.info.length){
+    const open='n' in openState?openState.n:!d.innings.length;
+    h+=`<details class="blk" data-k="n"${open?' open':''}><summary><span>Match info</span></summary><table class="info">${d.info.map(([k,v])=>`<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</table></details>`;
+  }
+  if(m)h+=`<a class="slink" href="${url(m,d.state==='post')}" target="_blank" rel="noopener">Open on ESPNcricinfo ↗</a>`;
+  sin.innerHTML=h;
+  sin.querySelectorAll('details[data-k]').forEach(x=>x.addEventListener('toggle',()=>{openState[x.dataset.k]=x.open}));
+  return d.state==='in';
+}
+async function loadScore(){
+  if(!cur||busy)return;busy=true;clearTimeout(timer);
+  const key=cur.key,m=cur.m;let again=false;
+  try{
+    const r=await fetch(`/api/match/${cur.sid}/${cur.id}`,{cache:'no-store'});
+    if(!r.ok)throw 0;const d=await r.json();
+    if(cur&&cur.key===key){again=drawScore(d,m);cur.ok=true;}
+  }catch{
+    if(cur&&cur.key===key&&!cur.ok)sin.innerHTML=bar()+`<div class="smsg">Couldn't load the score right now.<br>Try again in a moment${m?`, or <a style="text-decoration:underline" href="${url(m,m.st==='POST')}" target="_blank" rel="noopener">open it on ESPNcricinfo</a>`:''}.</div>`;
+    again=true;
+  }
+  busy=false;
+  if(cur&&cur.key===key&&again)timer=setTimeout(()=>{if(document.visibilityState==='visible')loadScore();else cur.stale=true},30000);
+}
+function route(){
+  const r=location.hash.match(/^#m\/(\d+)\/(\d+)$/);
+  if(!r){if(cur){cur=null;clearTimeout(timer);sheet.classList.remove('open');document.body.classList.remove('locked');}return;}
+  const key=r[1]+'/'+r[2];if(cur&&cur.key===key)return;
+  const m=D.matches.find(x=>String(x.id)===r[2])||null;
+  cur={key,sid:r[1],id:r[2],m};openState={};
+  sin.innerHTML=bar()+`<div class="smsg">Loading score…</div>`;
+  sheet.scrollTop=0;sheet.classList.add('open');document.body.classList.add('locked');
+  loadScore();
+}
+// Opened by a tap here -> Back pops that history entry; opened from a shared link -> just drop the hash.
+function closeSheet(){if(!cur)return;if(cur.pushed)history.back();else{history.replaceState(null,'',location.pathname+location.search);route();}}
+sheet.addEventListener('click',e=>{if(e.target.id==='sback')closeSheet()});
+addEventListener('hashchange',()=>{const was=cur;route();if(cur&&cur!==was)cur.pushed=true});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&cur&&cur.stale){cur.stale=false;loadScore()}});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+route();
 loadWx();setInterval(loadWx,36e5);
 })();
 </script>
